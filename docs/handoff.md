@@ -6,7 +6,7 @@ This document is the detailed handoff for the next human or LLM harness. It reco
 
 ## 1. Current state in one paragraph
 
-The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform skeleton, and lab charters. Five separate lab repositories contain runnable shells with lab-specific Mermaid diagrams. All six repositories are public, use `main`, Apache-2.0, secret scanning, and push protection. No lab is implemented yet: `make up` in every lab is a placeholder.
+The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform, and documentation. All five lab repositories are implemented with READMEs, Mermaid diagrams, runnable stacks/scripts, tests, and documentation. CI/Lint/Security pass on every repository with workflows.
 
 ## 2. Repository inventory
 
@@ -57,6 +57,18 @@ Every lab repository contains:
 - Skeleton directories with `.gitkeep`.
 
 No service manifests, DAGs, dbt models, Spark jobs, or MCP servers exist yet.
+
+## 4b. Lab implementation status
+
+| Lab | State | Key adaptation |
+|---|---|---|
+| 01 — AWS API local | Implemented; 9 tests pass | Compose + minikube; emulator 1.0.1233 |
+| 02 — Lakehouse | Implemented; 6 tests pass | SeaweedFS replaces MinIO (ADR 0004), host networking |
+| 03 — Spark / EMR local | Implemented; 2 tests pass | Spark Operator 2.6.1; EMR API emulator; no Trino query of output |
+| 04 — Airflow | Implemented; 3 tests pass | Airflow 3.2.2; DuckDB data plane due firewall |
+| 05 — MCP agents | Implemented; 11 tests/evals pass | MCP SDK 2.3.0; offline stubs; read-only tools |
+
+See each lab's README and SPEC for details.
 
 ## 5. Architecture decision summary
 

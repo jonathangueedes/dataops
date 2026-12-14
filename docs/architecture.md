@@ -119,6 +119,13 @@ Ports are illustrative until the platform manifests are added.
 - MCP tools are read-only by default; writes require explicit approval.
 - The emulator is not a security test environment. IAM and policy tests belong in a real AWS sandbox.
 
+## Implementation notes
+
+- The S3-compatible data plane uses SeaweedFS because MinIO images are no longer distributed (ADR 0004).
+- Lab 02 uses host networking due firewall restrictions; lab 03 verifies in-cluster output via port-forward.
+- Lab 04 uses a local DuckDB/Parquet data plane until pod-to-host traffic is permitted.
+- Labs are independent repositories linked from the umbrella README.
+
 ## Decision records
 
 - [0001 — Monorepo](decisions/0001-monorepo.md)

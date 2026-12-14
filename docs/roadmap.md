@@ -2,17 +2,17 @@
 
 The order is intentional: each lab adds one layer and reuses the previous one.
 
-> **Current focus:** Lab 01 — AWS API local. The foundation is complete; no lab is implemented yet.
+> **Current focus:** all five labs are implemented. Next: observability and CI/CD (phase 6), plus replacing the DuckDB stand-in in lab 04 with the in-cluster Trino/Spark stack when firewall rules allow.
 
 | Phase | Lab | Outcome | Status |
 |---|---|---|---|
 | 0 | Foundation | Repository structure, checks, ADRs, CI | ✅ |
-| 1 | [01 — AWS API local](../labs/01-aws-api/) | AWS Emulator running with smoke tests for core APIs | Planned |
-| 2 | [02 — Lakehouse](../labs/02-lakehouse/) | MinIO + Iceberg + Trino + dbt with tests and docs | Planned |
-| 3 | [03 — Spark / EMR local](../labs/03-spark-emr/) | Spark on Kubernetes + EMR API lifecycle tests | Planned |
-| 4 | [04 — Airflow](../labs/04-airflow/) | End-to-end DAG with backfill and quality gates | Planned |
-| 5 | [05 — MCP agents](../labs/05-mcp-agents/) | MCP servers and a read-first multi-agent workflow | Planned |
-| 6 | Observability and CI/CD | Lineage, metrics, dashboards, image scans, SBOM | Planned |
+| 1 | [01 — AWS API local](../labs/01-aws-api/) | AWS Emulator running with smoke tests for core APIs | Implemented |
+| 2 | [02 — Lakehouse](../labs/02-lakehouse/) | MinIO + Iceberg + Trino + dbt with tests and docs | Implemented (SeaweedFS, ADR 0004) |
+| 3 | [03 — Spark / EMR local](../labs/03-spark-emr/) | Spark on Kubernetes + EMR API lifecycle tests | Implemented |
+| 4 | [04 — Airflow](../labs/04-airflow/) | End-to-end DAG with backfill and quality gates | Implemented (DuckDB data plane) |
+| 5 | [05 — MCP agents](../labs/05-mcp-agents/) | MCP servers and a read-first multi-agent workflow | Implemented |
+| 6 | Observability and CI/CD | Lineage, metrics, dashboards, image scans, SBOM | Planned / partial |
 
 ## Phase details
 

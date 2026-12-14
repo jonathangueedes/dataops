@@ -32,3 +32,4 @@ What becomes easier? What becomes harder? What triggers a revisit?
 - [0001 — Monorepo](0001-monorepo.md)
 - [0002 — AWS Emulator and local data plane](0002-aws-emulator.md)
 - [0003 — Control plane and data plane split](0003-control-data-plane.md)
+- [0004 — SeaweedFS replaces MinIO](0004-seaweedfs-s3-plane.md)
