@@ -4,6 +4,11 @@ Platform and labs for modern DataOps: local AWS APIs, lakehouse, orchestration, 
 
 > **Status:** foundation. The repository structure and roadmap are in place; the labs are planned, not implemented yet.
 
+[![CI](https://github.com/jonathangueedes/dataops/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathangueedes/dataops/actions/workflows/ci.yml)
+[![Lint](https://github.com/jonathangueedes/dataops/actions/workflows/lint.yml/badge.svg)](https://github.com/jonathangueedes/dataops/actions/workflows/lint.yml)
+[![Security](https://github.com/jonathangueedes/dataops/actions/workflows/security.yml/badge.svg)](https://github.com/jonathangueedes/dataops/actions/workflows/security.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 ## Stack
 
 - Docker Compose and minikube
