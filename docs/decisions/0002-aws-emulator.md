@@ -26,3 +26,7 @@ Use MinIO for object storage and Spark on Kubernetes for real compute. Keep Loca
 The platform gets a free, official control plane with broad coverage. It must handle generated credentials/CA per run, in-memory state, and version pinning. Some AWS-specific SQL and Iceberg behavior will be tested against Trino or real AWS instead of the emulator.
 
 Revisit if the emulator adds persistence and stronger data-plane fidelity, or if a lab requires IAM enforcement or IaC parity.
+
+## Detailed evaluation
+
+See [`docs/aws-emulator.md`](../aws-emulator.md) for fidelity scores, compute limitations, operational rules, and open issues.

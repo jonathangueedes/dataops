@@ -5,12 +5,16 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 required=(
   README.md
+  AGENTS.md
   LICENSE
   SECURITY.md
   CONTRIBUTING.md
   Makefile
   .gitignore
   .env.example
+  docs/handoff.md
+  docs/aws-emulator.md
+  docs/security-history.md
   docs/architecture.md
   docs/roadmap.md
   docs/decisions/README.md

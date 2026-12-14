@@ -2,6 +2,8 @@
 
 The order is intentional: each lab adds one layer and reuses the previous one.
 
+> **Current focus:** Lab 01 — AWS API local. The foundation is complete; no lab is implemented yet.
+
 | Phase | Lab | Outcome | Status |
 |---|---|---|---|
 | 0 | Foundation | Repository structure, checks, ADRs, CI | ✅ |

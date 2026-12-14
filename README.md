@@ -109,7 +109,11 @@ The first runnable lab will be [`labs/01-aws-api`](labs/01-aws-api/).
 
 ## Documentation
 
+- [For AI agents and LLM harnesses](AGENTS.md)
+- [Handoff and current state](docs/handoff.md)
 - [Architecture](docs/architecture.md)
+- [AWS Emulator evaluation](docs/aws-emulator.md)
+- [Security history](docs/security-history.md)
 - [Roadmap](docs/roadmap.md)
 - [Decision records](docs/decisions/)
 - [Runbooks](docs/runbooks/)
