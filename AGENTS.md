@@ -11,7 +11,7 @@ This file is the entry point for AI coding agents and LLM harnesses working on t
 5. `docs/security-history.md` — cleanup history and pending credential actions
 6. `docs/decisions/` — accepted ADRs
 7. `docs/roadmap.md` — phased plan
-8. The relevant `labs/<lab>/README.md` and the matching `dataops-lab-*` repository
+8. The relevant `labs/<lab>/README.md` and the matching `dataops-lab-*` repository, including its `SPEC.md`
 
 ## Project
 

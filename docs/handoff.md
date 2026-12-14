@@ -48,6 +48,8 @@ The old college repositories were deleted. Local clones may still exist under `r
 Every lab repository contains:
 
 - `README.md` with a lab-specific Mermaid architecture diagram, scope, layout, acceptance criteria, out-of-scope list, and links back to the umbrella.
+- `AGENTS.md` with local agent instructions and links to the umbrella context.
+- `SPEC.md` with the implementation specification: file layout, runtime contract, tasks, tests, and definition of done.
 - `LICENSE` (Apache-2.0).
 - `.gitignore`.
 - `Makefile` with `up`, `down`, `test`, and `lint` placeholders.

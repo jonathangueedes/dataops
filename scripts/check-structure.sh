@@ -15,6 +15,8 @@ required=(
   docs/handoff.md
   docs/aws-emulator.md
   docs/security-history.md
+  docs/specs/README.md
+  docs/specs/versions.md
   docs/architecture.md
   docs/roadmap.md
   docs/decisions/README.md
