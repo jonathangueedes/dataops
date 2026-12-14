@@ -1,0 +1,108 @@
+# DataOps
+
+Platform and labs for modern DataOps: local AWS APIs, lakehouse, orchestration, and MCP agents on Kubernetes.
+
+> **Status:** foundation. The repository structure and roadmap are in place; the labs are planned, not implemented yet.
+
+## Stack
+
+- Docker Compose and minikube
+- AWS Emulator for local AWS APIs
+- MinIO for S3-compatible object storage
+- Trino + Iceberg for the lakehouse and SQL layer
+- Spark on Kubernetes for real compute
+- dbt for transformations
+- Airflow for orchestration
+- MCP servers and multi-agent orchestration
+- OpenLineage, Prometheus, and Grafana for observability
+
+## Labs
+
+| Lab | Theme | Status |
+|---|---|---|
+| [01 — AWS API local](labs/01-aws-api/) | AWS Emulator, S3, SQS, SNS, DynamoDB, Lambda, Step Functions | Planned |
+| [02 — Lakehouse](labs/02-lakehouse/) | MinIO + Iceberg + Trino + dbt | Planned |
+| [03 — Spark / EMR local](labs/03-spark-emr/) | Spark on Kubernetes + EMR API emulation | Planned |
+| [04 — Airflow](labs/04-airflow/) | Orchestration, backfill, and quality gates | Planned |
+| [05 — MCP agents](labs/05-mcp-agents/) | MCP servers and multi-agent DataOps | Planned |
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  subgraph Control["Control plane"]
+    E[AWS Emulator]
+  end
+  subgraph Data["Data plane"]
+    M[MinIO]
+    T[Trino]
+    I[Iceberg]
+    S[Spark on K8s]
+  end
+  subgraph Orchestration["Orchestration"]
+    A[Airflow]
+    D[dbt]
+  end
+  subgraph Agents["Agents"]
+    G[MCP Gateway]
+    AG[Multi-agent]
+  end
+  A --> E
+  A --> S
+  A --> D
+  D --> T
+  T --> I
+  I --> M
+  S --> M
+  G --> E
+  G --> A
+  G --> T
+  AG --> G
+```
+
+The control plane (AWS APIs) is intentionally separated from the data plane (MinIO, Trino, Iceberg, Spark). This keeps the labs realistic without pretending that an API emulator is a real Spark or EMR cluster.
+
+## Repository layout
+
+```text
+dataops/
+├── platform/          # Docker, minikube, Helm, and bootstrap scripts
+├── labs/              # one directory per lab
+├── shared/            # dbt packages, Python utilities, schemas
+├── docs/              # architecture, roadmap, ADRs, runbooks
+├── scripts/           # repository checks and validation
+└── .github/workflows/ # CI and security workflows
+```
+
+## Principles
+
+1. **Local-first and reproducible.** Every lab runs from a pinned container image and a single command.
+2. **Control plane and data plane are separate.** An AWS API emulator is not a real Spark cluster.
+3. **Everything as code.** Infrastructure, pipelines, transformations, and policies live in Git.
+4. **Security and secrets by default.** No real credentials, no production data, no secrets in commits.
+5. **Observability and quality are part of the pipeline.** Tests, lineage, metrics, and runbooks are deliverables.
+6. **Pin versions and document upgrades.** Emulators and platforms change quickly.
+
+## Quickstart
+
+There is no runnable lab yet. The foundation checks are:
+
+```bash
+make test   # validates the repository structure
+make lint   # whitespace, structure, and YAML checks
+```
+
+The first runnable lab will be [`labs/01-aws-api`](labs/01-aws-api/).
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Decision records](docs/decisions/)
+- [Runbooks](docs/runbooks/)
+- [Security](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
