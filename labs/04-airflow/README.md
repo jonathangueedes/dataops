@@ -1,5 +1,7 @@
 # Lab 04 — Airflow
 
+> **Implementation repository:** [dataops-lab-04-airflow](https://github.com/jonathangueedes/dataops-lab-04-airflow)
+
 **Status:** planned
 
 ## Goal

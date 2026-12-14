@@ -1,5 +1,7 @@
 # Lab 02 — Lakehouse
 
+> **Implementation repository:** [dataops-lab-02-lakehouse](https://github.com/jonathangueedes/dataops-lab-02-lakehouse)
+
 **Status:** planned
 
 ## Goal

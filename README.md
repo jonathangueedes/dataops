@@ -23,13 +23,21 @@ Platform and labs for modern DataOps: local AWS APIs, lakehouse, orchestration, 
 
 ## Labs
 
-| Lab | Theme | Status |
-|---|---|---|
-| [01 — AWS API local](labs/01-aws-api/) | AWS Emulator, S3, SQS, SNS, DynamoDB, Lambda, Step Functions | Planned |
-| [02 — Lakehouse](labs/02-lakehouse/) | MinIO + Iceberg + Trino + dbt | Planned |
-| [03 — Spark / EMR local](labs/03-spark-emr/) | Spark on Kubernetes + EMR API emulation | Planned |
-| [04 — Airflow](labs/04-airflow/) | Orchestration, backfill, and quality gates | Planned |
-| [05 — MCP agents](labs/05-mcp-agents/) | MCP servers and multi-agent DataOps | Planned |
+The runnable shells live in separate repositories:
+
+- [dataops-lab-01-aws-api](https://github.com/jonathangueedes/dataops-lab-01-aws-api)
+- [dataops-lab-02-lakehouse](https://github.com/jonathangueedes/dataops-lab-02-lakehouse)
+- [dataops-lab-03-spark-emr](https://github.com/jonathangueedes/dataops-lab-03-spark-emr)
+- [dataops-lab-04-airflow](https://github.com/jonathangueedes/dataops-lab-04-airflow)
+- [dataops-lab-05-mcp-agents](https://github.com/jonathangueedes/dataops-lab-05-mcp-agents)
+
+| Lab | Theme | Implementation repo | Status |
+|---|---|---|---|
+| [01 — AWS API local](labs/01-aws-api/) | AWS Emulator, S3, SQS, SNS, DynamoDB, Lambda, Step Functions | [dataops-lab-01-aws-api](https://github.com/jonathangueedes/dataops-lab-01-aws-api) | Planned |
+| [02 — Lakehouse](labs/02-lakehouse/) | MinIO + Iceberg + Trino + dbt | [dataops-lab-02-lakehouse](https://github.com/jonathangueedes/dataops-lab-02-lakehouse) | Planned |
+| [03 — Spark / EMR local](labs/03-spark-emr/) | Spark on Kubernetes + EMR API emulation | [dataops-lab-03-spark-emr](https://github.com/jonathangueedes/dataops-lab-03-spark-emr) | Planned |
+| [04 — Airflow](labs/04-airflow/) | Orchestration, backfill, and quality gates | [dataops-lab-04-airflow](https://github.com/jonathangueedes/dataops-lab-04-airflow) | Planned |
+| [05 — MCP agents](labs/05-mcp-agents/) | MCP servers and multi-agent DataOps | [dataops-lab-05-mcp-agents](https://github.com/jonathangueedes/dataops-lab-05-mcp-agents) | Planned |
 
 ## Architecture at a glance
 

@@ -1,5 +1,7 @@
 # Lab 05 — MCP agents
 
+> **Implementation repository:** [dataops-lab-05-mcp-agents](https://github.com/jonathangueedes/dataops-lab-05-mcp-agents)
+
 **Status:** planned
 
 ## Goal

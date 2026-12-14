@@ -1,5 +1,7 @@
 # Lab 01 — AWS API local
 
+> **Implementation repository:** [dataops-lab-01-aws-api](https://github.com/jonathangueedes/dataops-lab-01-aws-api)
+
 **Status:** planned
 
 ## Goal

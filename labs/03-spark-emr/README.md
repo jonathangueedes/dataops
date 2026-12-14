@@ -1,5 +1,7 @@
 # Lab 03 — Spark / EMR local
 
+> **Implementation repository:** [dataops-lab-03-spark-emr](https://github.com/jonathangueedes/dataops-lab-03-spark-emr)
+
 **Status:** planned
 
 ## Goal
