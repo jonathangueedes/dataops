@@ -1,12 +1,12 @@
 # Handoff — current state
 
-Last updated: **2026-12-14**.
+Last updated: **2026-12-16**.
 
 This document is the detailed handoff for the next human or LLM harness. It records what exists, what was decided, what was cleaned up, and what to do next.
 
 ## 1. Current state in one paragraph
 
-The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform, and documentation. All five lab repositories are implemented with READMEs, Mermaid diagrams, runnable stacks/scripts, tests, and documentation. CI/Lint/Security pass on every repository with workflows.
+The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform, and documentation. All five lab repositories are implemented with READMEs, Mermaid diagrams, runnable stacks/scripts, tests, and documentation. Lab 01 now also includes an event-driven reference ETL pipeline (S3 landing → SQS → Lambda → Step Functions → DynamoDB catalog + S3 bronze + SNS notifications), covered by 12 passing tests. CI/Lint/Security pass on every repository with workflows.
 
 ## Documentation map
 
@@ -66,7 +66,7 @@ No service manifests, DAGs, dbt models, Spark jobs, or MCP servers exist yet.
 
 | Lab | State | Key adaptation |
 |---|---|---|
-| 01 — AWS API local | Implemented; 9 tests pass | Compose + minikube; emulator 1.0.1233 |
+| 01 — AWS API local | Implemented; 12 tests pass | Compose + minikube; emulator 1.0.1233; event-driven S3→SQS→Lambda→SFN ETL |
 | 02 — Lakehouse | Implemented; 6 tests pass | SeaweedFS replaces MinIO (ADR 0004), host networking |
 | 03 — Spark / EMR local | Implemented; 2 tests pass | Spark Operator 2.6.1; EMR API emulator; no Trino query of output |
 | 04 — Airflow | Implemented; 3 tests pass | Airflow 3.2.2; DuckDB data plane due firewall |
@@ -151,21 +151,15 @@ The account cleanup and secret rotation are documented in `docs/security-history
 - **AWS Emulator version:** `v1.0.1230` was the latest evaluated release. Pin a specific release when Lab 01 starts.
 - **Ports:** the planned ports are illustrative; adjust when the manifests are written.
 
-## 9. Next task — Lab 01
+## 9. Next task — resume Lab 04
 
-Implement Lab 01 in `dataops-lab-01-aws-api`:
+Review findings, blockers, and pending fixes are documented in
+[`docs/next-steps.md`](next-steps.md). Lab 04 fixes are WIP locally (not committed):
+the scheduler crashes with `DetachedInstanceError` in `adopt_or_reset_orphaned_tasks`,
+and the backfill/trigger and quality-gate tests need to pass before committing.
 
-1. Choose and pin an AWS Emulator release.
-2. Build a Docker image from the official RPM; pin the package version and image digest.
-3. Add Docker Compose and minikube manifests.
-4. Mount a shared volume for `/home/emulator/.aws/emulator/<port>`.
-5. Set `EMULATOR_BIND_ADDRESS=0.0.0.0`, `EMULATOR_TELEMETRY=off`, and a fixed port.
-6. Add a wait-for-health script and a bootstrap script for S3, SQS, SNS, DynamoDB, Lambda, and Step Functions.
-7. Add smoke tests that use `AWS_ENDPOINT_URL`, `AWS_CA_BUNDLE`, and the generated credentials.
-8. Document the in-memory reset and the IAM/policy limitation.
-9. Update the umbrella roadmap and this handoff.
-
-Acceptance criteria are in `dataops-lab-01-aws-api/README.md`.
+Lab 01 is complete, including the event-driven ETL reference flow
+(`scripts/bootstrap_etl.py`, `lambdas/`, `tests/test_etl_flow.py`).
 
 ## 10. Verification commands
 
