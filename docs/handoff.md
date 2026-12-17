@@ -8,6 +8,10 @@ This document is the detailed handoff for the next human or LLM harness. It reco
 
 The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform, and documentation. All five lab repositories are implemented with READMEs, Mermaid diagrams, runnable stacks/scripts, tests, and documentation. CI/Lint/Security pass on every repository with workflows.
 
+## Documentation map
+
+- Current review status and pending Lab 04 fixes: [`docs/next-steps.md`](next-steps.md).
+
 ## 2. Repository inventory
 
 | Repository | Visibility | Purpose | Local path |
