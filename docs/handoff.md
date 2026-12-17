@@ -6,7 +6,7 @@ This document is the detailed handoff for the next human or LLM harness. It reco
 
 ## 1. Current state in one paragraph
 
-The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform, and documentation. All five lab repositories are implemented with READMEs, Mermaid diagrams, runnable stacks/scripts, tests, and documentation. Lab 01 now also includes an event-driven reference ETL pipeline (S3 landing → SQS → Lambda → Step Functions → DynamoDB catalog + S3 bronze + SNS notifications) and the StackPort web console at `http://127.0.0.1:8088` (Compose and minikube), covered by 13 passing tests. CI/Lint/Security pass on every repository with workflows.
+The account was cleaned up and a new professional structure was created. The umbrella repository `dataops` contains the architecture, roadmap, ADRs, platform, and documentation. All five lab repositories are implemented with READMEs, Mermaid diagrams, runnable stacks/scripts, tests, and documentation. Lab 01 now also includes an event-driven reference ETL pipeline (S3 landing → SQS → Lambda → Step Functions → DynamoDB catalog + S3 bronze Parquet + SNS notifications) and the StackPort web console at `http://127.0.0.1:8088` (Compose and minikube), covered by 13 passing tests. CI/Lint/Security pass on every repository with workflows.
 
 ## Documentation map
 
@@ -66,7 +66,7 @@ No service manifests, DAGs, dbt models, Spark jobs, or MCP servers exist yet.
 
 | Lab | State | Key adaptation |
 |---|---|---|
-| 01 — AWS API local | Implemented; 13 tests pass | Compose + minikube; emulator 1.0.1233; event-driven S3→SQS→Lambda→SFN ETL; StackPort 0.4.16 console |
+| 01 — AWS API local | Implemented; 13 tests pass | Compose + minikube; emulator 1.0.1233; event-driven S3→SQS→Lambda→SFN ETL; bronze Parquet; StackPort 0.4.16 console |
 | 02 — Lakehouse | Implemented; 6 tests pass | SeaweedFS replaces MinIO (ADR 0004), host networking |
 | 03 — Spark / EMR local | Implemented; 2 tests pass | Spark Operator 2.6.1; EMR API emulator; no Trino query of output |
 | 04 — Airflow | Implemented; 3 tests pass | Airflow 3.2.2; DuckDB data plane due firewall |
